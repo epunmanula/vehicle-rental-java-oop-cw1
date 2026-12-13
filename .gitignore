@@ -1,0 +1,15 @@
+# Compiled Java class files
+*.class
+
+# IDE build output
+out/
+bin/
+build/
+
+# Java temporary files
+*.tmp
+*.log
+
+# Database passwords - never commit these
+db-admin.properties
+db-customer.properties
