@@ -1,0 +1,32 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Pull latest repository changes",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"D:\\CW OOP\\vehicle-rental-java-oop-cw1",
+				"pull",
+				"--ff-only"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Verify pulled repository state",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"D:\\CW OOP\\vehicle-rental-java-oop-cw1",
+				"status",
+				"--short",
+				"--branch"
+			],
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}

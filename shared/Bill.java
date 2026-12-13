@@ -1,13 +1,11 @@
 import java.time.LocalDate;
 
-// Lesson 04: Composition - a Bill is created by its Rental and cannot exist without one
 public class Bill {
     private final String billNo;
     private final LocalDate issuedOn;
     private final double baseCost;
     private final double totalCost;
 
-    // Not public on purpose: only Rental creates a Bill
     Bill(String rentalId, LocalDate issuedOn, double baseCost, double totalCost) {
         this.billNo = numberFor(rentalId);
         this.issuedOn = issuedOn;
@@ -15,7 +13,6 @@ public class Bill {
         this.totalCost = totalCost;
     }
 
-    // Lesson 03: static member - belongs to the class, not to one bill
     public static String numberFor(String rentalId) {
         return "B-" + rentalId;
     }
@@ -32,7 +29,6 @@ public class Bill {
         return baseCost;
     }
 
-    /** Positive for extras such as AC or insurance, negative for a discount. */
     public double getAdjustment() {
         return totalCost - baseCost;
     }
