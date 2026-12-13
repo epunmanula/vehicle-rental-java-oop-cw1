@@ -1,4 +1,3 @@
-// Lesson 05 & 06: Inheritance (extends + super) and Polymorphism (Method Overriding)
 public class Motorbike extends Vehicle {
     public Motorbike(String numberPlate, String brand, String model, double dailyRate, double mileageKm,
             int engineCapacityCC, int manufacturedYear) {
