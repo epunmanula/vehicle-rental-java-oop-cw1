@@ -5,6 +5,7 @@
 out/
 bin/
 build/
+.vscode
 
 # Java temporary files
 *.tmp
