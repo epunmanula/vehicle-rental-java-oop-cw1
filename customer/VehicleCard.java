@@ -19,19 +19,18 @@ public class VehicleCard extends JPanel {
         text.setOpaque(false);
         text.add(Theme.label(vehicle.getBrand() + " " + vehicle.getModel(), 17f, true, Theme.TEXT), BorderLayout.NORTH);
         text.add(createDetails(vehicle), BorderLayout.CENTER);
-        JPanel textHolder = new JPanel(new BorderLayout()); // keeps the text at the top of a tall card
+        JPanel textHolder = new JPanel(new BorderLayout());
         textHolder.setOpaque(false);
         textHolder.add(text, BorderLayout.NORTH);
         add(textHolder, BorderLayout.CENTER);
 
         JPanel bottom = new JPanel(new BorderLayout());
         bottom.setOpaque(false);
-        // One day's cost already includes AC or insurance, so there are no surprises later
         bottom.add(detail("Price per day", Theme.money(vehicle.calculateRentalCost(1)), 18f), BorderLayout.WEST);
         JButton rent = Theme.primaryButton("Rent");
         rent.getAccessibleContext().setAccessibleName("Rent " + vehicle.getBrand() + " " + vehicle.getModel());
         rent.addActionListener(e -> onRent.accept(vehicle));
-        JPanel rentHolder = new JPanel(new GridBagLayout()); // keeps the button at its normal height
+        JPanel rentHolder = new JPanel(new GridBagLayout());
         rentHolder.setOpaque(false);
         rentHolder.add(rent);
         bottom.add(rentHolder, BorderLayout.EAST);
