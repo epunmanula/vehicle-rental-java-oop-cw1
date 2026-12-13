@@ -6,11 +6,9 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
-// Turns a picture file into bytes for the database, and bytes back into a picture
 public class PhotoFile {
-    private static final int MAX_SIZE = 800; // pixels on the longest side
+    private static final int MAX_SIZE = 800; 
 
-    /** Reads a JPG or PNG and makes it small enough for the database. */
     public static byte[] prepare(File file) {
         try {
             BufferedImage original = ImageIO.read(file);
@@ -20,12 +18,11 @@ public class PhotoFile {
                 return output.toByteArray();
             }
         } catch (IOException ex) {
-            // same message as for a file that is not a picture
+   
         }
         throw new IllegalArgumentException("This file could not be read as a picture. Choose a JPG or PNG photo.");
     }
 
-    /** Returns null if the bytes are not a picture. */
     public static BufferedImage read(byte[] photo) {
         try {
             return photo == null ? null : ImageIO.read(new ByteArrayInputStream(photo));
@@ -38,7 +35,7 @@ public class PhotoFile {
         double scale = Math.min(1, (double) MAX_SIZE / Math.max(image.getWidth(), image.getHeight()));
         int width = Math.max(1, (int) Math.round(image.getWidth() * scale));
         int height = Math.max(1, (int) Math.round(image.getHeight() * scale));
-        // Halve big camera photos step by step, which keeps them sharp
+
         while (image.getWidth() / 2 > width && image.getHeight() / 2 > height) {
             image = resize(image, image.getWidth() / 2, image.getHeight() / 2);
         }
