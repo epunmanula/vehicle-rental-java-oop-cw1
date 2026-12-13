@@ -101,7 +101,6 @@ public class CustomerGUI extends JFrame {
         return bar;
     }
 
-    // Browse Page
     private JPanel createBrowsePage() {
         JPanel heading = new JPanel(new GridLayout(0, 1, 0, 4));
         heading.setOpaque(false);
@@ -123,7 +122,7 @@ public class CustomerGUI extends JFrame {
         top.add(tools, BorderLayout.EAST);
 
         cardGrid.setOpaque(false);
-        JPanel holder = new JPanel(new BorderLayout()); // keeps the cards at their natural height
+        JPanel holder = new JPanel(new BorderLayout());
         holder.setBorder(BorderFactory.createEmptyBorder(0, 0, 8, 10));
         holder.add(cardGrid, BorderLayout.NORTH);
         JScrollPane scroll = new JScrollPane(holder, JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
@@ -182,7 +181,6 @@ public class CustomerGUI extends JFrame {
                 count++;
             }
         }
-        // Empty cells keep a single card from stretching over the full width
         int columns = ((GridLayout) cardGrid.getLayout()).getColumns();
         for (int i = count; i < columns; i++) {
             cardGrid.add(new JLabel());
@@ -196,7 +194,7 @@ public class CustomerGUI extends JFrame {
 
     private void rent(Vehicle vehicle) {
         BookingDialog dialog = new BookingDialog(this, manager, vehicle);
-        dialog.setVisible(true); // waits here until the dialog is closed
+        dialog.setVisible(true);
         Rental rental = dialog.getResult();
         if (rental != null) {
             nicField.setText(rental.getCustomer().getNIC());
@@ -213,7 +211,6 @@ public class CustomerGUI extends JFrame {
         }
     }
 
-    // --- MY RENTALS PAGE ---
     private JPanel createRentalsPage() {
         JButton find = Theme.primaryButton("Find my rentals");
         find.addActionListener(e -> loadMyRentals(true));
@@ -281,7 +278,7 @@ public class CustomerGUI extends JFrame {
             @Override
             protected void done() {
                 if (!nic.equals(lookupNic) || !phone.equals(lookupPhone)) {
-                    return; // the customer has searched for something else since then
+                    return;
                 }
                 try {
                     showMyRentals(get());
@@ -301,7 +298,6 @@ public class CustomerGUI extends JFrame {
         boolean newOrder = rentals.size() != myRentals.size();
         myRentals = rentals;
         rentalTableModel.setRowCount(0);
-        // Newest order first
         for (int i = rentals.size() - 1; i >= 0; i--) {
             Rental rental = rentals.get(i);
             rentalTableModel.addRow(new Object[]{rental.getRentalId(),
