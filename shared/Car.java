@@ -1,4 +1,3 @@
-// Lesson 05 & 06: Inheritance (extends + super) and Polymorphism (Method Overriding)
 public class Car extends Vehicle {
     private int seats;
     private boolean hasAC;
@@ -18,7 +17,6 @@ public class Car extends Vehicle {
         return seats + " Seats, AC: " + (hasAC ? "Yes" : "No");
     }
 
-    // Polymorphism: Car adds Rs. 1,000/day if AC is included
     public double calculateRentalCost(int days) {
         double total = getDailyRate() * days;
         if (hasAC) {
