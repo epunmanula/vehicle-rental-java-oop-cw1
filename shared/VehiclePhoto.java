@@ -3,7 +3,6 @@ import java.awt.geom.RoundRectangle2D;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
 
-// Inheritance: a JPanel that shows a vehicle's photo, or a drawing if it has no photo
 public class VehiclePhoto extends JPanel {
     private static final long serialVersionUID = 1L;
     private transient BufferedImage photo;
@@ -26,7 +25,6 @@ public class VehiclePhoto extends JPanel {
         repaint();
     }
 
-    // Overriding: draws the photo so it fills the space without being stretched
     @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
