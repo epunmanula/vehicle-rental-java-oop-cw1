@@ -1,4 +1,3 @@
-// Lesson 05 & 06: Inheritance (extends + super) and Polymorphism (Method Overriding)
 public class Van extends Vehicle {
     private double cargoCapacityKg;
     private int seats;
@@ -20,7 +19,6 @@ public class Van extends Vehicle {
         return seats + " Seats, Cargo: " + cargoCapacityKg + " kg, AC: " + (hasAC ? "Yes" : "No");
     }
 
-    // Polymorphism: Van adds a Rs. 2,000/day insurance fee
     public double calculateRentalCost(int days) {
         return (getDailyRate() + 2000.0) * days;
     }
