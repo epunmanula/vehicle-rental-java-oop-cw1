@@ -54,7 +54,7 @@ public class BookingManager {
         if (phone.length() < 9 || phone.length() > 15) {
             throw new IllegalArgumentException("Enter a phone number we can call, for example 0771234567.");
         }
-        Customer customer = new Customer(nic, name, phone, licenseNo); // checks the NIC and phone format
+        Customer customer = new Customer(nic, name, phone, licenseNo);
 
        
         Vehicle vehicle = null;
