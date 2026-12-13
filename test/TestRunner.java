@@ -4,8 +4,6 @@ import java.io.IOException;
 import java.time.LocalDate;
 import javax.imageio.ImageIO;
 
-// Simple tests without any extra library. Run main(): every line should say PASS.
-// The tests use MemoryStorage, so they never touch the online database.
 public class TestRunner {
     private static int passed = 0;
     private static int failed = 0;
@@ -19,7 +17,6 @@ public class TestRunner {
         }
     }
 
-    // True if the action is refused with an IllegalArgumentException
     private static boolean refused(Runnable action) {
         try {
             action.run();
@@ -37,7 +34,6 @@ public class TestRunner {
         }
     }
 
-    // Works with any DataStorage (polymorphism). Needs the sample data and no rentals.
     public static void runAll(DataStorage adminStorage, DataStorage customerStorage) {
         testPricing();
         testValidation();

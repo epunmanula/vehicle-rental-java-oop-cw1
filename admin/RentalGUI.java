@@ -15,13 +15,12 @@ public class RentalGUI extends JFrame {
     private final ButtonGroup navGroup = new ButtonGroup();
     private JToggleButton requestsButton;
     private final JLabel connectionLabel = Theme.label(" ", 12f, false, new Color(190, 198, 210));
-    // Photo of the selected vehicle, below the vehicle table
     private final VehiclePhoto vehiclePhoto = new VehiclePhoto(null, "Car");
     private final JLabel photoTitle = Theme.label(" ", 17f, true, Theme.TEXT);
     private final JLabel photoDetails = Theme.label(" ", 13f, false, Theme.MUTED);
     private final JLabel photoMessage = Theme.label(" ", 13f, false, Theme.MUTED);
-    private String shownPlate; // vehicle whose photo is on the screen
-    private File photoFolder; // last folder used for photos
+    private String shownPlate;
+    private File photoFolder;
     private final Timer refreshTimer = new Timer(REFRESH_MS, e -> refreshInBackground());
     private SwingWorker<RentalManager.RentalData, Void> refreshWorker;
 
@@ -109,7 +108,6 @@ public class RentalGUI extends JFrame {
         return sidebar;
     }
 
-    // Looks for new orders on a second thread, so the window never freezes
     private void refreshInBackground() {
         if (refreshWorker != null && !refreshWorker.isDone()) {
             return;
@@ -123,7 +121,7 @@ public class RentalGUI extends JFrame {
             @Override
             protected void done() {
                 if (isCancelled()) {
-                    return; // the admin changed something meanwhile, so this copy is old
+                    return;
                 }
                 try {
                     manager.useData(get());
@@ -136,7 +134,6 @@ public class RentalGUI extends JFrame {
         refreshWorker.execute();
     }
 
-    // Every button goes through here, so a database problem is always shown to the user
     private void runAction(Runnable action) {
         try {
             action.run();
@@ -145,7 +142,6 @@ public class RentalGUI extends JFrame {
         }
     }
 
-    // A white page with a heading, a row of buttons and a table
     private JPanel createTablePage(String title, JTable table, JButton... buttons) {
         JPanel buttonRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         buttonRow.setOpaque(false);
@@ -243,7 +239,7 @@ public class RentalGUI extends JFrame {
         };
         vehicleTable = new JTable(vehicleTableModel);
         styleTable(vehicleTable);
-        int[] widths = {110, 100, 75, 75, 85, 95, 85, 55, 50, 80, 45, 95}; // all 12 columns fit without scrolling
+        int[] widths = {110, 100, 75, 75, 85, 95, 85, 55, 50, 80, 45, 95};
         for (int i = 0; i < widths.length; i++) {
             vehicleTable.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
         }
@@ -261,7 +257,6 @@ public class RentalGUI extends JFrame {
         maintenanceBtn.addActionListener(e -> runAction(this::toggleVehicleMaintenanceAction));
         deleteBtn.addActionListener(e -> runAction(this::deleteVehicleAction));
 
-        // During a refresh the selection is empty for a moment, so only react to a real selection
         vehicleTable.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting() && vehicleTable.getSelectedRow() >= 0) {
                 showSelectedVehicle();
@@ -279,7 +274,7 @@ public class RentalGUI extends JFrame {
         text.add(photoTitle);
         text.add(photoDetails);
         text.add(photoMessage);
-        JPanel textHolder = new JPanel(new BorderLayout()); // keeps the text at the top
+        JPanel textHolder = new JPanel(new BorderLayout());
         textHolder.setOpaque(false);
         textHolder.add(text, BorderLayout.NORTH);
 
@@ -310,7 +305,6 @@ public class RentalGUI extends JFrame {
         }
     }
 
-    // Reads the photo on a second thread, so the window never freezes
     private void loadVehiclePhoto(String numberPlate) {
         shownPlate = numberPlate;
         vehiclePhoto.setPhoto(null);
@@ -324,14 +318,14 @@ public class RentalGUI extends JFrame {
             @Override
             protected void done() {
                 if (!numberPlate.equals(shownPlate)) {
-                    return; // another vehicle was selected meanwhile
+                    return;
                 }
                 try {
                     BufferedImage photo = get();
                     vehiclePhoto.setPhoto(photo);
                     photoMessage.setText(photo == null ? "No photo yet. Press Change Photo to add one." : " ");
                 } catch (InterruptedException | ExecutionException ex) {
-                    shownPlate = null; // try again at the next refresh
+                    shownPlate = null;
                     photoMessage.setText("The photo could not be loaded.");
                 }
             }
@@ -517,8 +511,7 @@ public class RentalGUI extends JFrame {
         form.add(new JLabel("Air conditioning:"));
         form.add(acCheck);
 
-        // The photo is optional. It sits next to the form with a preview.
-        byte[][] photo = new byte[1][]; // an array, so the button below can change it
+        byte[][] photo = new byte[1][];
         VehiclePhoto preview = new VehiclePhoto(null, (String) typeBox.getSelectedItem());
         JButton photoBtn = new JButton("Choose photo...");
         photoBtn.addActionListener(e -> {
@@ -773,7 +766,6 @@ public class RentalGUI extends JFrame {
         }
     }
 
-    // Returns null if the admin cancels or the file is not a picture
     private byte[] choosePhoto() {
         JFileChooser chooser = new JFileChooser(photoFolder);
         chooser.setDialogTitle("Choose a vehicle photo");
@@ -782,7 +774,7 @@ public class RentalGUI extends JFrame {
         if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
             return null;
         }
-        photoFolder = chooser.getCurrentDirectory(); // open the same folder next time
+        photoFolder = chooser.getCurrentDirectory();
         try {
             return PhotoFile.prepare(chooser.getSelectedFile());
         } catch (IllegalArgumentException ex) {
@@ -794,7 +786,7 @@ public class RentalGUI extends JFrame {
     private boolean savePhoto(String numberPlate, byte[] photo, String problem) {
         try {
             if (manager.saveVehiclePhoto(numberPlate, photo)) {
-                shownPlate = null; // show the new photo instead of the old one
+                shownPlate = null;
                 showSelectedVehicle();
                 return true;
             }
@@ -955,7 +947,7 @@ public class RentalGUI extends JFrame {
             if ("Pending".equals(rental.getStatus())) {
                 requestTableModel.addRow(createRequestRow(rental));
                 pendingCount++;
-                continue; // waiting orders are only shown on the Requests page
+                continue;
             }
             rentalTableModel.addRow(createRentalRow(rental));
             if ("Active".equals(rental.getStatus())) {

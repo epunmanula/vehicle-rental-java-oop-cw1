@@ -1,15 +1,15 @@
-# Compiled Java class files
+# Java compiled classes and build output
 *.class
-
-# IDE build output
 out/
 bin/
 build/
 
-# Java temporary files
+# Database credentials
+db-*.properties
+
+# IDE and temporary files
+.vscode/
 *.tmp
 *.log
 
-# Database passwords - never commit these
-db-admin.properties
-db-customer.properties
+

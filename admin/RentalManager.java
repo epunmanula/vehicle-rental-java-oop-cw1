@@ -2,15 +2,12 @@ import java.awt.image.BufferedImage;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-// Manages Vehicles, Customers, and Rentals using ArrayLists and simple loops.
-// Every change is saved through DataStorage first, then the lists are loaded again.
 public class RentalManager {
-    private final DataStorage storage; // Abstraction: any class that implements DataStorage
+    private final DataStorage storage;
     private ArrayList<Vehicle> vehicles = new ArrayList<>();
     private ArrayList<Customer> customers = new ArrayList<>();
     private ArrayList<Rental> rentals = new ArrayList<>();
 
-    // Holds one full copy of the data, so it can be loaded on a background thread
     public static class RentalData {
         private final ArrayList<Vehicle> vehicles;
         private final ArrayList<Customer> customers;
@@ -32,7 +29,6 @@ public class RentalManager {
         return storage instanceof MemoryStorage;
     }
 
-    /** Reads the newest data without changing the lists. Safe to call from a background thread. */
     public RentalData loadLatest() {
         return new RentalData(storage);
     }
@@ -47,10 +43,9 @@ public class RentalManager {
         useData(loadLatest());
     }
 
-    // --- VEHICLE CRUD ---
     public boolean addVehicle(Vehicle v) {
         if (searchVehicle(v.getNumberPlate()) != null) {
-            return false; // Duplicate number plate
+            return false;
         }
         storage.addVehicle(v);
         reload();
@@ -66,7 +61,6 @@ public class RentalManager {
         return true;
     }
 
-    /** Returns null if the vehicle has no photo. */
     public BufferedImage getVehiclePhoto(String numberPlate) {
         return PhotoFile.read(storage.loadPhoto(numberPlate));
     }
@@ -75,7 +69,6 @@ public class RentalManager {
         return vehicles;
     }
 
-    // Lesson 06: Method Overloading (same method name, different parameters)
     public Vehicle searchVehicle(String vehicleId) {
         for (int i = 0; i < vehicles.size(); i++) {
             Vehicle v = vehicles.get(i);
@@ -86,7 +79,6 @@ public class RentalManager {
         return null;
     }
 
-    // Overloaded searchVehicle by brand and type
     public ArrayList<Vehicle> searchVehicle(String brand, String type) {
         ArrayList<Vehicle> result = new ArrayList<>();
         for (int i = 0; i < vehicles.size(); i++) {
@@ -139,7 +131,6 @@ public class RentalManager {
         return changed;
     }
 
-    // --- CUSTOMER CRUD ---
     public boolean addCustomer(Customer c) {
         if (searchCustomer(c.getNIC()) != null) {
             return false;
@@ -171,7 +162,7 @@ public class RentalManager {
         for (int i = 0; i < rentals.size(); i++) {
             Rental r = rentals.get(i);
             if (r.getCustomer().getNIC().equalsIgnoreCase(customerId)) {
-                return false; // Keep customers with rental history, because their bills need them
+                return false;
             }
         }
         storage.deleteCustomer(c.getNIC());
@@ -182,7 +173,7 @@ public class RentalManager {
     public boolean updateCustomerPhone(String nic, String newPhone) {
         Customer customer = searchCustomer(nic);
         if (customer != null && newPhone != null && !newPhone.trim().isEmpty()) {
-            customer.setPhone(newPhone.trim()); // the setter checks the format
+            customer.setPhone(newPhone.trim());
             storage.updateCustomerPhone(customer.getNIC(), newPhone.trim());
             reload();
             return true;
@@ -190,7 +181,6 @@ public class RentalManager {
         return false;
     }
 
-    // --- RENTAL OPERATIONS ---
     public Rental rentVehicle(String vehicleId, String customerId, int days) {
         Vehicle v = searchVehicle(vehicleId);
         Customer c = searchCustomer(customerId);
@@ -208,7 +198,6 @@ public class RentalManager {
         return saved ? rental : null;
     }
 
-    // Accepts an online order. The rental creates its own bill.
     public Rental acceptRental(String rentalId) {
         Rental rental = searchRental(rentalId);
         if (rental == null || !rental.getStatus().equals("Pending")) {
@@ -273,7 +262,6 @@ public class RentalManager {
     public double getTotalRentalEarnings() {
         double total = 0.0;
         for (int i = 0; i < rentals.size(); i++) {
-            // Only accepted rentals have a bill, so pending and rejected orders are not income
             if (rentals.get(i).getBill() != null) {
                 total += rentals.get(i).getBill().getTotalCost();
             }
