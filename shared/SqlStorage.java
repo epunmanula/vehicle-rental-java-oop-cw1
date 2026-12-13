@@ -12,9 +12,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Properties;
 
-// Polymorphism: a DataStorage that uses SQL on the online PostgreSQL (Supabase) database.
-// Every value goes in through a PreparedStatement "?", which prevents SQL injection.
-// Methods are synchronized because the automatic refresh runs on a second thread.
 public class SqlStorage implements DataStorage {
     private static final String RENTAL_QUERY =
             "SELECT r.rental_id, r.start_date, r.end_date, r.base_cost, r.total_cost, "
@@ -42,11 +39,11 @@ public class SqlStorage implements DataStorage {
         settings.setProperty("sslmode", file.getProperty("db.sslmode", "require").trim());
         settings.setProperty("connectTimeout", "10");
         settings.setProperty("socketTimeout", "15");
-        settings.setProperty("prepareThreshold", "0"); // works with Supabase's connection pooler
+        settings.setProperty("prepareThreshold", "0");
     }
 
     private Connection connect() throws SQLException {
-        // After a quiet minute, check that the server has not dropped the connection
+        
         boolean idle = System.currentTimeMillis() - lastUsed > 60_000;
         if (connection == null || connection.isClosed() || (idle && !connection.isValid(5))) {
             connection = DriverManager.getConnection(url, settings);
@@ -55,7 +52,6 @@ public class SqlStorage implements DataStorage {
         return connection;
     }
 
-    // Turns a technical SQL error into a message the user can understand
     private StorageException failure(SQLException ex) {
         String code = ex.getSQLState() == null ? "" : ex.getSQLState();
         if (code.startsWith("28")) {
@@ -77,7 +73,6 @@ public class SqlStorage implements DataStorage {
         return new StorageException("The database could not complete this action.\n" + ex.getMessage(), ex);
     }
 
-    // Runs one INSERT, UPDATE or DELETE and returns how many rows changed
     private int execute(String sql, Object... values) throws SQLException {
         try (PreparedStatement statement = connect().prepareStatement(sql)) {
             for (int i = 0; i < values.length; i++) {
@@ -95,7 +90,6 @@ public class SqlStorage implements DataStorage {
         }
     }
 
-    // --- VEHICLES ---
     @Override
     public synchronized ArrayList<Vehicle> loadVehicles() {
         ArrayList<Vehicle> vehicles = new ArrayList<>();
@@ -111,7 +105,6 @@ public class SqlStorage implements DataStorage {
         }
     }
 
-    // Turns one table row into the correct Vehicle subclass
     private Vehicle readVehicle(ResultSet row) throws SQLException {
         String plate = row.getString("number_plate");
         String brand = row.getString("brand");
@@ -156,7 +149,6 @@ public class SqlStorage implements DataStorage {
             statement.setInt(7, vehicle.getEngineCapacityCC());
             statement.setInt(8, vehicle.getManufacturedYear());
             statement.setString(9, vehicle.getStatus());
-            // Columns that a vehicle type does not have stay NULL
             statement.setNull(10, Types.INTEGER);
             statement.setNull(11, Types.NUMERIC);
             statement.setNull(12, Types.BOOLEAN);
@@ -232,7 +224,6 @@ public class SqlStorage implements DataStorage {
         }
     }
 
-    // --- CUSTOMERS ---
     private Customer readCustomer(ResultSet row) throws SQLException {
         return new Customer(row.getString("nic"), row.getString("name"),
                 row.getString("phone"), row.getString("license_no"));
@@ -280,7 +271,6 @@ public class SqlStorage implements DataStorage {
         update("DELETE FROM customers WHERE nic = ?", nic);
     }
 
-    // --- RENTALS ---
     @Override
     public synchronized String nextRentalId() {
         try (PreparedStatement statement = connect().prepareStatement("SELECT nextval('rental_number')");
@@ -297,7 +287,6 @@ public class SqlStorage implements DataStorage {
         return readRentals(RENTAL_QUERY + "ORDER BY r.created_at", null);
     }
 
-    // Method overloading: only one customer's rentals
     @Override
     public ArrayList<Rental> loadRentals(String nic) {
         return readRentals(RENTAL_QUERY + "WHERE r.nic = ? ORDER BY r.created_at", nic.toUpperCase());
@@ -311,7 +300,7 @@ public class SqlStorage implements DataStorage {
             }
             try (ResultSet row = statement.executeQuery()) {
                 while (row.next()) {
-                    Date issuedOn = row.getDate("issued_on"); // null when there is no bill yet
+                    Date issuedOn = row.getDate("issued_on");
                     rentals.add(new Rental(row.getString("rental_id"), readVehicle(row), readCustomer(row),
                             row.getDate("start_date").toLocalDate(), row.getDate("end_date").toLocalDate(),
                             row.getDouble("base_cost"), row.getDouble("total_cost"),
@@ -387,8 +376,7 @@ public class SqlStorage implements DataStorage {
     private interface SqlWork {
         boolean run() throws SQLException;
     }
-
-    // Transaction: either every step is saved, or none of them is
+    
     private synchronized boolean transaction(SqlWork work) {
         try {
             Connection current = connect();
