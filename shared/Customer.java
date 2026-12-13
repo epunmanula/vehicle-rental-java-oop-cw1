@@ -1,6 +1,5 @@
 import java.io.Serializable;
 
-// Lesson 03: Class, Object, Encapsulation, Constructors
 public class Customer implements Serializable {
     private static final long serialVersionUID = 1L;
     
@@ -10,8 +9,6 @@ public class Customer implements Serializable {
     private String licenseNo;
 
    public Customer(String nic, String name, String phone, String licenseNo) {
-
-    // New NIC: 12 digits. Old NIC: 9 digits followed by V or X.
     if (!nic.matches("[0-9]{12}|[0-9]{9}[VvXx]")) {
         throw new IllegalArgumentException("NIC must be 12 digits, or 9 digits followed by V or X");
     }
