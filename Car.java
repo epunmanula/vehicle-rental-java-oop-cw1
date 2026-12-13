@@ -1,4 +1,3 @@
-// Lesson 05 & 06: Inheritance (extends + super) and Polymorphism (Method Overriding)
 public class Car extends Vehicle {
     private int seats;
     private boolean hasAC;

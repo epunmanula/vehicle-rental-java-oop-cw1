@@ -1,6 +1,5 @@
 import java.io.Serializable;
 
-// Lesson 03: Class, Object, Encapsulation, Constructors
 public class Customer implements Serializable {
     private static final long serialVersionUID = 1L;
     
@@ -30,7 +29,7 @@ public class Customer implements Serializable {
         return nic;
     }
 
-    /** Kept as a compatibility alias; customer identity is the NIC. */
+    
     public String getCustomerId() {
         return nic;
     }
