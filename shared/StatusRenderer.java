@@ -1,8 +1,6 @@
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
-
-// Inheritance + overriding: a normal table cell that also colours the "Status" column
 public class StatusRenderer extends DefaultTableCellRenderer {
     private static final long serialVersionUID = 1L;
 
