@@ -4,7 +4,6 @@ import java.awt.*;
 import java.time.format.DateTimeFormatter;
 import javax.swing.*;
 
-// Colours, fonts and small helpers used by both apps, so they look the same
 public class Theme {
     public static final Color NAVY = new Color(31, 41, 59);
     public static final Color BLUE = new Color(46, 105, 173);
@@ -42,7 +41,6 @@ public class Theme {
         FlatLightLaf.setup();
     }
 
-    // Every price in both apps is written here: Sri Lankan rupees
     public static String money(double amount) {
         return (amount < 0 ? "-Rs. " : "Rs. ") + String.format("%,.2f", Math.abs(amount));
     }
@@ -54,7 +52,7 @@ public class Theme {
             @Override
             public Dimension getPreferredSize() {
                 Dimension size = super.getPreferredSize();
-                size.width += 3; // stops the last letter from being cut off
+                size.width += 3;
                 return size;
             }
         };
@@ -86,7 +84,6 @@ public class Theme {
         return String.format("#%06x", color.getRGB() & 0xFFFFFF);
     }
 
-    /** Same look for every table in both apps. */
     public static void styleTable(JTable table) {
         table.setRowHeight(34);
         table.setFillsViewportHeight(true);
@@ -97,7 +94,6 @@ public class Theme {
         ((JLabel) table.getTableHeader().getDefaultRenderer()).setHorizontalAlignment(SwingConstants.LEFT);
     }
 
-    /** A white panel with a thin rounded border. */
     public static JPanel card(LayoutManager layout, int padding) {
         JPanel card = new JPanel(layout);
         card.setBackground(Color.WHITE);
