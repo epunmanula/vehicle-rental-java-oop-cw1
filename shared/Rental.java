@@ -2,9 +2,6 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
-// Lesson 04: Association
-//   Aggregation - Rental has-a Vehicle and has-a Customer (they exist without the rental)
-//   Composition - Rental has-a Bill (the rental creates it and owns it)
 public class Rental implements Serializable {
     private static final long serialVersionUID = 1L;
     private String rentalId;
@@ -15,17 +12,15 @@ public class Rental implements Serializable {
     private int days;
     private double baseCost;
     private double totalCost;
-    private String status; // "Pending", "Active", "Returned" or "Rejected"
-    private transient Bill bill; // null until the rental is accepted
+    private String status;
+    private transient Bill bill; 
 
-    // Lesson 06: Overloading (three constructors with different parameters)
-    // 1. Rental made at the counter by the admin: starts today and is active immediately
     public Rental(String rentalId, Vehicle vehicle, Customer customer, int days) {
         this(rentalId, vehicle, customer, LocalDate.now(), LocalDate.now().plusDays(days));
         accept(startDate);
     }
 
-    // 2. Online order from a customer: waits for the admin to accept it
+  
     public Rental(String rentalId, Vehicle vehicle, Customer customer, LocalDate startDate, LocalDate endDate) {
         this.rentalId = rentalId;
         this.vehicle = vehicle;
@@ -34,12 +29,11 @@ public class Rental implements Serializable {
         this.endDate = endDate;
         this.days = countDays(startDate, endDate);
         this.baseCost = vehicle.getDailyRate() * days;
-        // Polymorphism in action: calls Car, Van, or Motorbike's calculateRentalCost()
+
         this.totalCost = vehicle.calculateRentalCost(days);
         this.status = "Pending";
     }
 
-    // 3. Rental loaded from the database: keeps the prices that were agreed at the time
     public Rental(String rentalId, Vehicle vehicle, Customer customer, LocalDate startDate, LocalDate endDate,
             double baseCost, double totalCost, String status, LocalDate billIssuedOn) {
         this(rentalId, vehicle, customer, startDate, endDate);
