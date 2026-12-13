@@ -1,8 +1,6 @@
 import java.util.ArrayList;
 import java.util.HashMap;
 
-// Polymorphism: a DataStorage that only lives while the program is running.
-// Used for demo mode (no database set up yet) and for the tests.
 public class MemoryStorage implements DataStorage {
     private final ArrayList<Vehicle> vehicles = new ArrayList<>();
     private final ArrayList<Customer> customers = new ArrayList<>();
