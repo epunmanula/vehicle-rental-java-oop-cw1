@@ -10,6 +10,4 @@ build/
 *.tmp
 *.log
 
-# Database passwords - never commit these
-db-admin.properties
-db-customer.properties
+
