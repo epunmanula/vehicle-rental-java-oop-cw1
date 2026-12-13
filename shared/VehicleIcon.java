@@ -2,7 +2,6 @@ import java.awt.*;
 import java.awt.geom.*;
 import javax.swing.Icon;
 
-// Interface: implements Swing's Icon to draw a side view of each vehicle type
 public class VehicleIcon implements Icon {
     private final String type;
     private final int width;
@@ -22,7 +21,6 @@ public class VehicleIcon implements Icon {
         return width / 2;
     }
 
-    // Drawn on a 200 x 100 grid, then scaled to the requested width
     @Override
     public void paintIcon(Component component, Graphics graphics, int x, int y) {
         Graphics2D g = (Graphics2D) graphics.create();
@@ -118,10 +116,10 @@ public class VehicleIcon implements Icon {
         g.draw(new Ellipse2D.Double(130, 48, 44, 44));
         g.setColor(Theme.MUTED);
         g.setStroke(new BasicStroke(5, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-        g.draw(new Line2D.Double(48, 70, 92, 72)); // swing arm
-        g.draw(new Line2D.Double(152, 70, 130, 24)); // front fork
-        g.draw(new Line2D.Double(130, 24, 116, 20)); // handlebar
-        g.fill(new RoundRectangle2D.Double(82, 54, 34, 24, 8, 8)); // engine
+        g.draw(new Line2D.Double(48, 70, 92, 72));
+        g.draw(new Line2D.Double(152, 70, 130, 24));
+        g.draw(new Line2D.Double(130, 24, 116, 20));
+        g.fill(new RoundRectangle2D.Double(82, 54, 34, 24, 8, 8));
         Path2D body = new Path2D.Double();
         body.moveTo(38, 36);
         body.lineTo(78, 42);
@@ -134,7 +132,7 @@ public class VehicleIcon implements Icon {
         g.setColor(Theme.BLUE);
         g.fill(body);
         g.setColor(Theme.NAVY);
-        g.fill(new RoundRectangle2D.Double(46, 33, 38, 8, 8, 8)); // seat
+        g.fill(new RoundRectangle2D.Double(46, 33, 38, 8, 8, 8));
     }
 
     private void wheel(Graphics2D g, double x, double y, double radius) {
