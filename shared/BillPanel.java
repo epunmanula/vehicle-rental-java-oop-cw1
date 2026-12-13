@@ -1,7 +1,6 @@
 import java.awt.*;
 import javax.swing.*;
 
-// Inheritance: a JPanel that shows the bill of one rental. Used by both apps.
 public class BillPanel extends JPanel {
     private static final long serialVersionUID = 1L;
 
