@@ -1,4 +1,3 @@
-// A vehicle intended only for transporting cargo and goods.
 public class CargoVehicle extends Vehicle {
     private double cargoCapacityKg;
 
