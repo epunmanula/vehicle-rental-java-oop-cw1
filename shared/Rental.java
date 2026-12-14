@@ -2,6 +2,8 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
+// Aggregation: Rental has a Vehicle and a Customer (they exisist without Rental)
+// Composition: Rental has a Bill (Bill cannot exist without Rental)
 public class Rental implements Serializable {
     private static final long serialVersionUID = 1L;
     private String rentalId;
@@ -15,12 +17,16 @@ public class Rental implements Serializable {
     private String status;
     private transient Bill bill; 
 
+    // overloaded constructor for Rental class
+    // 1. Rental made at the counter by the admin: starts today and is active immediately
     public Rental(String rentalId, Vehicle vehicle, Customer customer, int days) {
         this(rentalId, vehicle, customer, LocalDate.now(), LocalDate.now().plusDays(days));
         accept(startDate);
     }
 
   
+    // overloaded constructor for Rental class
+    // 2. Rental made online by the customer: starts in the future and is pending until accepted by the admin
     public Rental(String rentalId, Vehicle vehicle, Customer customer, LocalDate startDate, LocalDate endDate) {
         this.rentalId = rentalId;
         this.vehicle = vehicle;
@@ -34,6 +40,8 @@ public class Rental implements Serializable {
         this.status = "Pending";
     }
 
+    // overloaded constructor for Rental class
+    // 3. Rental loaded from file: all details are known, including the bill
     public Rental(String rentalId, Vehicle vehicle, Customer customer, LocalDate startDate, LocalDate endDate,
             double baseCost, double totalCost, String status, LocalDate billIssuedOn) {
         this(rentalId, vehicle, customer, startDate, endDate);

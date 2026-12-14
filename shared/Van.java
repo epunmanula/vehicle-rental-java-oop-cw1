@@ -1,3 +1,4 @@
+//Inheritance (extends Vehicle)
 public class Van extends Vehicle {
     private double cargoCapacityKg;
     private int seats;
@@ -19,6 +20,7 @@ public class Van extends Vehicle {
         return seats + " Seats, Cargo: " + cargoCapacityKg + " kg, AC: " + (hasAC ? "Yes" : "No");
     }
 
+    // Polymorphism - overriding the abstract method from Vehicle class
     public double calculateRentalCost(int days) {
         return (getDailyRate() + 2000.0) * days;
     }

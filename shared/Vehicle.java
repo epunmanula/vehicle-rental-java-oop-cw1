@@ -1,5 +1,6 @@
 import java.io.Serializable;
 
+//Encapsulation + Abstraction
 public abstract class Vehicle implements Serializable {
     private static final long serialVersionUID = 1L;
     private String numberPlate;
@@ -10,7 +11,7 @@ public abstract class Vehicle implements Serializable {
     private int engineCapacityCC;
     private int manufacturedYear;
     private String status;
-
+ 
     public Vehicle(String numberPlate, String brand, String model, double dailyRate,
             double mileageKm, int engineCapacityCC, int manufacturedYear) {
         this.numberPlate = numberPlate;
@@ -23,14 +24,17 @@ public abstract class Vehicle implements Serializable {
         this.status = "Available";
     }
 
+   // Abtrasct methods. subclasses must override these
     public abstract double calculateRentalCost(int days);
     public abstract String getVehicleType();
     public abstract String getDetails();
 
+    //getters and setters (Encapsulation)
     public String getNumberPlate() {
         return numberPlate;
     }
 
+    //alias for vehicle identity is the number plate.
     public String getVehicleId() {
         return numberPlate;
     }
