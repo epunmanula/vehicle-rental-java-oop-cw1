@@ -63,10 +63,17 @@ but only one request can be accepted. The vehicle stays `Rented` until it is ret
 ### Option 1: Apache NetBeans
 
 1. Open NetBeans and go to **File -> Open Project...**, then select this folder (`vehicle-rental-java-oop-cw1`).
-2. Run any entry point in one of two ways:
-   - **Run File (`Shift + F6`)**: right-click [Main.java](admin/Main.java) (Admin), [CustomerMain.java](customer/CustomerMain.java) (Customer), or [TestRunner.java](test/TestRunner.java) (Tests) and choose **Run File**.
-   - **Project Configuration**: right-click the project -> **Set Configuration** -> pick **Admin App**, **Customer App**, or **Tests**, then press **Run Project (`F6`)**.
-3. You can also run the test suite via **Test (`Alt + F6`)**.
+2. **Important:** Clicking the green **Run Project (`F6`)** button always launches the active configuration's main class (`Main` / Admin App by default), even if `CustomerMain.java` is open in the editor. Use **Run File (`Shift + F6`)** or switch the project configuration as shown below:
+
+- **Run Admin App**:
+  - Open **Admin Packages -> `<default package>` -> [Main.java](admin/Main.java)**, right-click it and click **Run File (`Shift + F6`)**, or simply press **Run Project (`F6`)** while the configuration is `Admin App` / `<default config>`.
+- **Run Customer App**:
+  - **Method A (fastest):** Open **Customer Packages -> `<default package>` -> [CustomerMain.java](customer/CustomerMain.java)**, right-click the file (or inside the editor) and click **Run File (`Shift + F6`)** — do not use the toolbar Run button (`F6`).
+  - **Method B (using configuration):** Right-click the project **`vehicle-rental-java-oop-cw1`** -> **Set Configuration** -> **Customer App**, then press **Run Project (`F6`)**. (To switch back later, choose **Set Configuration -> Admin App**.)
+- **Run Tests**:
+  - Right-click **[TestRunner.java](test/TestRunner.java)** -> **Run File (`Shift + F6`)**, or right-click the project -> **Test (`Alt + F6`)**, or switch to **Set Configuration -> Tests**.
+
+Both the Admin app and the Customer app can be run at the same time from NetBeans to test booking requests live.
 
 ### Option 2: Batch scripts (Windows)
 
