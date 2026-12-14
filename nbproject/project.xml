@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://www.netbeans.org/ns/project/1">
+    <type>org.netbeans.modules.java.j2seproject</type>
+    <configuration>
+        <data xmlns="http://www.netbeans.org/ns/j2se-project/3">
+            <name>vehicle-rental-java-oop-cw1</name>
+            <source-roots>
+                <root id="src.shared.dir" name="Shared Packages"/>
+                <root id="src.admin.dir" name="Admin Packages"/>
+                <root id="src.customer.dir" name="Customer Packages"/>
+                <root id="src.test.dir" name="Test Packages"/>
+            </source-roots>
+            <test-roots/>
+        </data>
+    </configuration>
+</project>
