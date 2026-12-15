@@ -3,7 +3,7 @@ public class Car extends Vehicle {
     private int seats;
     private boolean hasAC;
 
-    // Constructor: Car inherits Vehicle's constructor and adds its own attributes
+    // Constructor. Car inherits Vehicle's constructor
     public Car(String numberPlate, String brand, String model, double dailyRate, double mileageKm,
             int engineCapacityCC, int manufacturedYear, int seats, boolean hasAC) {
         super(numberPlate, brand, model, dailyRate, mileageKm, engineCapacityCC, manufacturedYear);
