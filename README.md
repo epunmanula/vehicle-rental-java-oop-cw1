@@ -28,9 +28,9 @@ but only one request can be accepted. The vehicle then stays Rented until it is 
 
 | Folder | Contents |
 |---|---|
-| `shared/` | Classes used by both apps: the vehicle classes, `Customer`, `Rental`, `Bill`, storage, shared UI |
-| `admin/` | `Main`, `LoginGUI`, `RentalGUI`, `RentalManager` |
-| `customer/` | `CustomerMain`, `CustomerGUI`, `BookingDialog`, `BookingManager`, `VehicleCard`, `DateRangePicker` |
+| `src/shared/` | Classes used by both apps: the vehicle classes, `Customer`, `Rental`, `Bill`, storage, shared UI (`package shared`) |
+| `src/admin/` | `Main`, `LoginGUI`, `RentalGUI`, `RentalManager` (`package admin`) |
+| `src/customer/` | `CustomerMain`, `CustomerGUI`, `BookingDialog`, `BookingManager`, `VehicleCard`, `DateRangePicker` (`package customer`) |
 | `database/` | SQL scripts that create the database |
 | `test/` | `TestRunner`, tests without extra libraries |
 | `lib/` | PostgreSQL JDBC driver and the FlatLaf look and feel |
@@ -50,7 +50,7 @@ Without these files the apps start in demo mode: sample data, nothing saved, and
 
 ## Run
 
-Double-click `run-admin.bat`, `run-customer.bat` or `run-tests.bat`, or run `Main` / `CustomerMain` in the IDE.
+Double-click `run-admin.bat`, `run-customer.bat` or `run-tests.bat`, or run `admin.Main` / `customer.CustomerMain` in the IDE.
 JDK 17 or newer is required. Admin login: `admin` / `1234`.
 
 ## Vehicle photos

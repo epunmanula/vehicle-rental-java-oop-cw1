@@ -3,12 +3,14 @@
 out/
 bin/
 build/
+dist/
 
 # Database credentials
 db-*.properties
 
 # IDE and temporary files
 .vscode/
+nbproject/private/
 *.tmp
 *.log
 

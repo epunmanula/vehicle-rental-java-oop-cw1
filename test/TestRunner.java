@@ -1,3 +1,17 @@
+package test;
+
+import admin.RentalManager;
+import customer.BookingManager;
+import shared.Car;
+import shared.CargoVehicle;
+import shared.Customer;
+import shared.DataStorage;
+import shared.MemoryStorage;
+import shared.Motorbike;
+import shared.PhotoFile;
+import shared.Rental;
+import shared.Van;
+import shared.Vehicle;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
